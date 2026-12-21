@@ -77,3 +77,9 @@ Notes go in the PR description. Lead time, change failure rate and rework are de
 data with `gh` (script added in M1).
 
 **Spec drift:** if a change does anything the issue didn't ask for, say so in the PR.
+
+## Expo
+
+Expo's generated agent instructions are kept unchanged in `AGENTS.md` and imported here:
+
+@AGENTS.md
