@@ -66,7 +66,9 @@ PDF report for their doctor. Rafael (product owner) is the first user and uses i
   explicit "yes a, b, c".
 - When a command fails, capture and show the error before retrying, and mention it in the summary.
 - Board: when a PR opens, set its issue to In review. After Rafael merges, ask him for Actual (h),
-  Review rounds and First-pass accepted, then fill them in.
+  Review rounds and First-pass accepted, then fill them in. Review rounds = reviews until accepted
+  (accepted on the first review = 1). Spec drift = 1 if the change did anything the issue didn't
+  ask for, else 0.
 
 ## Measurement
 
