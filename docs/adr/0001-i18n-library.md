@@ -28,7 +28,7 @@ There is no Expo-maintained translation library. Expo maintains `expo-localizati
 | Missing key at compile time | Yes: typed resources via `CustomTypeOptions` — "a typo or a missing value for a placeholder fails at compile time" [3] | No built-in key typing | Yes, via extraction and compile |
 | React integration | `useTranslation()` hook; re-renders on language change [4] | Plain `i18n.t()`; no hook | `<Trans>` / macros |
 | Expo / React Native guidance | Dedicated React Native page, names `expo-localization` [5] | Example in Expo's guide [2] | General docs |
-| Plurals on Hermes | Needs `Intl.PluralRules`. Hermes' Intl docs don't list `Intl.PluralRules` [6], and i18next's React Native docs say to add the `intl-pluralrules` polyfill [5]. Not verified on a device. | Bundles `make-plural` | Needs a polyfill as well |
+| Plurals on Hermes | Needs `Intl.PluralRules`. Hermes' Intl docs don't list `Intl.PluralRules` [6], and i18next's React Native docs say to add the `intl-pluralrules` polyfill [5]. Not verified on a device. | Bundles `make-plural` | Not checked |
 
 ## Decision
 
