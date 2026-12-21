@@ -1,0 +1,50 @@
+# CI (#20): lint, type check and tests on every PR to main and every push to main.
+# No EAS builds here (cloud builds run only when needed; see docs/kickoff.md).
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# PRs: a new push cancels the older run for the same PR.
+# Pushes to main: one group per commit, never cancelled, so every merge gets a CI result.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  ci:
+    # This job name is the required status check on main. Renaming it means updating
+    # branch protection.
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Node (version from .nvmrc)
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Type check
+        run: npx tsc --noEmit
+
+      - name: Unit and component tests (Jest)
+        run: npm test -- --ci
+
+      - name: Lint rule tests (node --test)
+        run: npm run test:lint-rules
