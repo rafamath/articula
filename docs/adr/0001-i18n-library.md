@@ -28,7 +28,7 @@ There is no Expo-maintained translation library. Expo maintains `expo-localizati
 | Missing key at compile time | Yes: typed resources via `CustomTypeOptions` — "a typo or a missing value for a placeholder fails at compile time" [3] | No built-in key typing | Yes, via extraction and compile |
 | React integration | `useTranslation()` hook; re-renders on language change [4] | Plain `i18n.t()`; no hook | `<Trans>` / macros |
 | Expo / React Native guidance | Dedicated React Native page, names `expo-localization` [5] | Example in Expo's guide [2] | General docs |
-| Plurals on Hermes | Needs `Intl.PluralRules`, which Hermes does not implement; docs say to import `intl-pluralrules` [5][6] | Bundles `make-plural` | Needs a polyfill as well |
+| Plurals on Hermes | Needs `Intl.PluralRules`. Hermes' Intl docs don't list `Intl.PluralRules` [6], and i18next's React Native docs say to add the `intl-pluralrules` polyfill [5]. Not verified on a device. | Bundles `make-plural` | Needs a polyfill as well |
 
 ## Decision
 
@@ -46,10 +46,11 @@ Why not `i18n-js`: it is simpler and is Expo's example, but it has no key typing
 
 - Two runtime dependencies plus `expo-localization`, all in `dependencies`.
 - `i18next` and `react-i18next` ship major versions often (27 and 18 today). Upgrades are a recurring cost; `npx expo install --check` doesn't cover them.
-- **Plurals:** Hermes lacks `Intl.PluralRules` [6]. Without it, "only `_one` and `_other` resolve" [8]. That is all English needs, so the `intl-pluralrules` polyfill (2.0.1, ISC) is **not** added now. It must be added, with a test, before the first plural string lands in a language with more forms. Not verified on a device.
+- **Plurals:** Hermes' Intl docs don't list `Intl.PluralRules` [6], and i18next's React Native docs say to add the `intl-pluralrules` polyfill [5]. Without `Intl.PluralRules`, "only `_one` and `_other` resolve" [8]. That is all English needs, so the `intl-pluralrules` polyfill (2.0.1, ISC) is **not** added now. It must be added, with a test, before the first plural string lands in a language with more forms. Not verified on a device.
 - **`expo-localization` config plugin: not added.** `npx expo install` adds it automatically. Without options it still changes native builds: on Android it adds `locale|layoutDirection` to the main activity's `configChanges` and sets `android:supportsRtl` (read in the plugin source, `expo-localization` 58.0.5). Expo Go doesn't use it, and we have no native builds yet (#22). Add it with `supportedLocales` when Portuguese and Spanish arrive. That enables per-app language selection in system settings [2], which is a product decision.
 - Android can change the locale without restarting the app [1]. While only English exists this has no effect; revisit with the second language (re-read `getLocales()` on foreground, or `useLocales()`).
 - Language is not stored or chosen in-app; the OS per-app language setting covers that [2].
+- **Regional variants:** `resolveLanguage` matches the language code only, so regional variants collapse: `pt-BR` and `pt-PT` both become `pt`. When Portuguese arrives, decide whether to support `pt` or `pt-BR`.
 
 ## Sources (read 2026-12-20)
 
