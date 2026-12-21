@@ -14,10 +14,6 @@ describe('app.json', () => {
   });
 
   test('uses exactly the expected config plugins', () => {
-    expect(pluginNames(config.plugins as unknown[])).toEqual([
-      'expo-router',
-      'expo-splash-screen',
-      'demo-missing-plugin',
-    ]);
+    expect(pluginNames(config.plugins as unknown[])).toEqual(['expo-router', 'expo-splash-screen']);
   });
 });
